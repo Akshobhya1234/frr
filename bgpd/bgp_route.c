@@ -14837,6 +14837,7 @@ const struct prefix_rd *bgp_rd_from_dest(const struct bgp_dest *dest,
 	case SAFI_EVPN:
 		return (struct prefix_rd *)(bgp_dest_get_prefix(dest));
 	case SAFI_BGP_LS:
+	case SAFI_CRYPTO_ROUTES:
 	case SAFI_UNSPEC:
 	case SAFI_UNICAST:
 	case SAFI_MULTICAST:
@@ -16160,7 +16161,9 @@ static void bgp_table_stats_walker(struct event *t)
 		space = EVPN_ROUTE_PREFIXLEN;
 		break;
 	case AFI_BGP_LS:
-		/* TODO */
+		space = IPV4_MAX_BITLEN;
+		break;
+	case AFI_CRYPTO_ROUTES:
 	case AFI_UNSPEC:
 	case AFI_MAX:
 		return;
@@ -16430,7 +16433,9 @@ static int bgp_table_stats_single(struct vty *vty, struct bgp *bgp, afi_t afi,
 		bitlen = EVPN_ROUTE_PREFIXLEN;
 		break;
 	case AFI_BGP_LS:
-		/* TODO */
+		bitlen = IPV4_MAX_BITLEN;
+		break;
+	case AFI_CRYPTO_ROUTES:
 	case AFI_UNSPEC:
 	case AFI_MAX:
 		break;

@@ -134,6 +134,8 @@ const char *afi2str_lower(afi_t afi)
 		return "l2vpn";
 	case AFI_BGP_LS:
 		return "bgp-ls";
+	case AFI_CRYPTO_ROUTES:
+		return "crypto-routes";
 	case AFI_MAX:
 	case AFI_UNSPEC:
 		return "bad-value";
@@ -154,6 +156,8 @@ const char *afi2str(afi_t afi)
 		return "l2vpn";
 	case AFI_BGP_LS:
 		return "BGP-LS";
+	case AFI_CRYPTO_ROUTES:
+		return "Crypto-Routes";
 	case AFI_MAX:
 	case AFI_UNSPEC:
 		return "bad-value";
@@ -182,6 +186,8 @@ const char *safi2str(safi_t safi)
 		return "flowspec";
 	case SAFI_BGP_LS:
 		return "bgp-ls";
+	case SAFI_CRYPTO_ROUTES:
+		return "crypto-routes";
 	case SAFI_UNSPEC:
 	case SAFI_MAX:
 		return "unknown";

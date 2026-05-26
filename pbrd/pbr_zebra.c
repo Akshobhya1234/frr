@@ -315,6 +315,11 @@ void route_add(struct pbr_nexthop_group_cache *pnhgc, struct nexthop_group nhg,
 		DEBUGD(&pbr_dbg_zebra, "%s: Asked to install unsupported route type: BGP-LS",
 		       __func__);
 		break;
+	case AFI_CRYPTO_ROUTES:
+		DEBUGD(&pbr_dbg_zebra,
+		       "%s: Asked to install unsupported route type: Crypto-Routes",
+		       __func__);
+		break;
 	case AFI_L2VPN:
 		DEBUGD(&pbr_dbg_zebra,
 		       "%s: Asked to install unsupported route type: L2VPN",
@@ -362,6 +367,11 @@ void route_delete(struct pbr_nexthop_group_cache *pnhgc, afi_t afi)
 		break;
 	case AFI_BGP_LS:
 		DEBUGD(&pbr_dbg_zebra, "%s: Asked to delete unsupported route type: BGP-LS",
+		       __func__);
+		break;
+	case AFI_CRYPTO_ROUTES:
+		DEBUGD(&pbr_dbg_zebra,
+		       "%s: Asked to delete unsupported route type: Crypto-Routes",
 		       __func__);
 		break;
 	case AFI_L2VPN:
