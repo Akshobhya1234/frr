@@ -665,6 +665,8 @@ static const char *str_from_afi(afi_t afi)
 		return "l2vpn";
 	case AFI_BGP_LS:
 		return "bgp-ls";
+	case AFI_CRYPTO_ROUTES:
+		return "crypto-routes";
 	case AFI_MAX:
 	case AFI_UNSPEC:
 		return "bad-value";

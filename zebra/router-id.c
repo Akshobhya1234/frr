@@ -103,6 +103,7 @@ int router_id_get(afi_t afi, struct prefix *p, struct zebra_vrf *zvrf)
 	case AFI_UNSPEC:
 	case AFI_L2VPN:
 	case AFI_BGP_LS:
+	case AFI_CRYPTO_ROUTES:
 	case AFI_MAX:
 		return -1;
 	}
@@ -147,6 +148,7 @@ int router_id_set(afi_t afi, struct prefix *p, struct zebra_vrf *zvrf)
 	case AFI_UNSPEC:
 	case AFI_L2VPN:
 	case AFI_BGP_LS:
+	case AFI_CRYPTO_ROUTES:
 	case AFI_MAX:
 		return -1;
 	}

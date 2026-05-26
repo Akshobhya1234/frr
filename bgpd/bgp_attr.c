@@ -4988,6 +4988,10 @@ size_t bgp_packet_mpattr_start(struct stream *s, struct peer *peer, afi_t afi,
 			stream_putc(s, IPV4_MAX_BYTELEN);
 			stream_put_ipv4(s, attr->mp_nexthop_global_in.s_addr);
 			break;
+		case SAFI_CRYPTO_ROUTES:
+			assert(
+				!"Please add proper nexthop encoding of SAFI_CRYPTO_ROUTES");
+			break;
 		case SAFI_UNSPEC:
 		case SAFI_MAX:
 			assert(!"SAFI's UNSPEC or MAX being specified are a DEV ESCAPE");
@@ -5048,6 +5052,10 @@ size_t bgp_packet_mpattr_start(struct stream *s, struct peer *peer, afi_t afi,
 			if (attr->mp_nexthop_len == BGP_ATTR_NHLEN_IPV6_GLOBAL_AND_LL)
 				stream_put(s, &attr->mp_nexthop_local, IPV6_MAX_BYTELEN);
 			break;
+		case SAFI_CRYPTO_ROUTES:
+			assert(
+				!"Please add proper nexthop encoding of SAFI_CRYPTO_ROUTES");
+			break;
 		case SAFI_UNSPEC:
 		case SAFI_MAX:
 			assert(!"SAFI's UNSPEC or MAX being specified are a DEV ESCAPE");
@@ -5062,9 +5070,11 @@ size_t bgp_packet_mpattr_start(struct stream *s, struct peer *peer, afi_t afi,
 				peer->host, afi, safi, attr->mp_nexthop_len);
 		break;
 	case AFI_BGP_LS:
+	case AFI_CRYPTO_ROUTES:
 	case AFI_UNSPEC:
 	case AFI_MAX:
-		assert(!"DEV ESCAPE: AFI_BGP_LS, AFI_UNSPEC or AFI_MAX should not be used here");
+		assert(
+			!"DEV ESCAPE: AFI_BGP_LS, AFI_CRYPTO_ROUTES, AFI_UNSPEC or AFI_MAX should not be used here");
 		break;
 	}
 
@@ -5231,6 +5241,9 @@ void bgp_packet_mpattr_prefix(struct stream *s, afi_t afi, safi_t safi, const st
 	case SAFI_BGP_LS:
 		bgp_ls_encode_nlri(s, ls_nlri);
 		break;
+	case SAFI_CRYPTO_ROUTES:
+		assert(!"Please add proper encoding of SAFI_CRYPTO_ROUTES");
+		break;
 	case SAFI_LABELED_UNICAST:
 		/* Prefix write with label. */
 		bgp_attr_stream_put_labeled_prefix(s, p, label, num_labels, addpath_capable,
@@ -5290,6 +5303,10 @@ size_t bgp_packet_mpattr_prefix_size(afi_t afi, safi_t safi,
 		break;
 	case SAFI_BGP_LS:
 		/* TODO: add explaination */
+		size = 0;
+		break;
+	case SAFI_CRYPTO_ROUTES:
+		/* TODO */
 		size = 0;
 		break;
 	}
